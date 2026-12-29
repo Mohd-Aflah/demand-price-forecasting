@@ -362,6 +362,7 @@ thead th {
   font-size: 0.9375rem;
 }
 tbody th {
+  min-width: 9rem;
   font-weight: 400;
 }
 .ours th,

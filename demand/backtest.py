@@ -161,6 +161,21 @@ def summary(panel: Panel, run: Replay) -> dict:
     }
 
 
+def window_errors(panel: Panel) -> dict[str, float]:
+    """WAPE of a plain average over the last few weeks, on the tuning weeks, for several lengths."""
+    errors = {}
+    for length in (4, 6, 8, 13, 26):
+        miss = sold = 0.0
+        for week in week_positions(panel, TUNING_WEEKS):
+            past = panel.first(week)
+            rows = eligible(past)
+            truth = panel.units[rows, week]
+            miss += np.abs(truth - past.units[rows, -length:].mean(axis=1)).sum()
+            sold += truth.sum()
+        errors[str(length)] = float(miss / sold)
+    return errors
+
+
 def tune(panel: Panel) -> dict:
     """Try each setting on the tuning weeks only and keep the lowest pinball loss."""
     tried = []
@@ -172,7 +187,13 @@ def tune(panel: Panel) -> dict:
         )
     simple = {name: {k: score(run, name)[k] for k in ("pinball", "wape")} for name in BASELINES}
     best = min(tried, key=lambda row: row["pinball"][0])
-    return {"weeks": TUNING_WEEKS, "tried": tried, "best": best["settings"], "simple_rules": simple}
+    return {
+        "weeks": TUNING_WEEKS,
+        "tried": tried,
+        "best": best["settings"],
+        "simple_rules": simple,
+        "average_of_weeks": window_errors(panel),
+    }
 
 
 def product_history(panel: Panel, run: Replay) -> dict:

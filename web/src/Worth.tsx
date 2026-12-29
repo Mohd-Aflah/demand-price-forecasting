@@ -16,7 +16,7 @@ interface Props {
 
 export function Worth({ data, product, margin, leftover }: Props) {
   const [scope, setScope] = useState(ALL);
-  const groups = useMemo(() => [...new Set(data.products.map((p) => p.group))].sort(), [data]);
+  const groups = useMemo(() => [...new Set(data.products.map((p) => p.group))].sort((a, b) => a.localeCompare(b)), [data]);
   const chosen = useMemo(() => {
     if (scope === ONE) return [product];
     return scope === ALL ? data.products : data.products.filter((p) => p.group === scope);
