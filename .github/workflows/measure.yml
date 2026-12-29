@@ -24,14 +24,15 @@ jobs:
         with:
           path: data/online_retail_ii.zip
           key: online-retail-ii-572e3627
-      - run: pip install -e .
-      - run: demand prepare
-      - run: demand tune
-      - run: demand backtest
-      - run: demand train
+      - run: |
+          pip install --only-binary :all: --require-hashes -r requirements.txt
+      - run: python -m demand.cli prepare
+      - run: python -m demand.cli tune
+      - run: python -m demand.cli backtest
+      - run: python -m demand.cli train
       - name: Ask the service for one real forecast
         run: |
-          demand serve &
+          python -m demand.cli serve &
           curl -sf --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/forecast \
             -H 'Content-Type: application/json' -d '{"code":"22423","margin":0.5,"leftover":0.2}'
       - name: Save the results
@@ -42,3 +43,10 @@ jobs:
           git diff --cached --quiet || git commit -m "Save the latest measurements"
           git pull --rebase origin main
           git push
+  publish:
+    needs: measure
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
