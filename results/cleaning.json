@@ -1,0 +1,51 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "rows_read": 1067371,
+  "rows_kept": 975438,
+  "units_kept": 8237357,
+  "rules": [
+    {
+      "name": "Repeated days",
+      "why": "The two yearly sheets both contain 1 to 9 December 2010",
+      "rows": 22523,
+      "units": 166648
+    },
+    {
+      "name": "Not a product",
+      "why": "Postage, bank charges, gift vouchers, samples, tests and manual entries",
+      "rows": 5992,
+      "units": 10635
+    },
+    {
+      "name": "Stock corrections",
+      "why": "No price or a negative quantity without a cancellation number: damage, losses, giveaways",
+      "rows": 5938,
+      "units": -320580
+    },
+    {
+      "name": "Part weeks",
+      "why": "The first week lacks its Monday and the last stops on a Friday",
+      "rows": 31931,
+      "units": 303971
+    },
+    {
+      "name": "Cancellation lines",
+      "why": "Read separately. They reduce a sale only when made in the same week",
+      "rows": 17531,
+      "units": -383426
+    },
+    {
+      "name": "Sales cancelled the same week",
+      "why": "Same customer, product and week. Fully cancelled lines go, others shrink",
+      "rows": 2204,
+      "units": 172347
+    },
+    {
+      "name": "Bulk orders",
+      "why": "One order for more than 144 units of a product. Treated as a separate trade deal",
+      "rows": 5814,
+      "units": 2421540
+    }
+  ]
+}
