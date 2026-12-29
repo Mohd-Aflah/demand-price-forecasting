@@ -25,7 +25,7 @@ jobs:
           path: data/online_retail_ii.zip
           key: online-retail-ii-572e3627
       - run: |
-          pip install --only-binary :all: -r requirements.txt
+          pip install --only-binary :all: --require-hashes -r requirements.txt
       - run: python -m demand.cli prepare
       - run: python -m demand.cli tune
       - run: python -m demand.cli backtest

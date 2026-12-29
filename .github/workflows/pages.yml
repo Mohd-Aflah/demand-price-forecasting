@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 22
       - run: |
-          pip install --only-binary :all: -r requirements.txt
+          pip install --only-binary :all: --require-hashes -r requirements.txt
           python -m demand.cli export web/public/report.json
       - run: npm ci --ignore-scripts && npm run build
         working-directory: web
