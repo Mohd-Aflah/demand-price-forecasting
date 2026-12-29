@@ -1,0 +1,461 @@
+/* Copyright (c) 2026 Mohammed Aflah. Styled after stockroom racking: blue uprights, orange beams, white labels. */
+:root {
+  --wall: #e8ebed;
+  --label: #ffffff;
+  --ink: #16202c;
+  --soft: #4d5a68;
+  --line: #d3d9de;
+  --upright: #1d5fae;
+  --beam: #e8661b;
+  --order: #d4560a;
+  --carton: #c99a62;
+  --post: 26px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font:
+    1.0625rem/1.5 'Sofia Sans',
+    sans-serif;
+}
+header,
+main,
+footer {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+header {
+  padding: 2rem calc(var(--post) + 1.5rem) 1.5rem;
+}
+h1,
+h2,
+.ticket strong,
+.ticket b {
+  font-family: 'Sofia Sans Condensed', sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6.5vw, 4rem);
+  letter-spacing: -0.01em;
+}
+header p {
+  max-width: 46rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.1875rem;
+}
+p {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+}
+
+/* The rack: punched uprights down both sides, a beam across the top of each bay. */
+main {
+  position: relative;
+  padding: 0 var(--post) 1rem;
+}
+main::before,
+main::after {
+  content: '';
+  position: absolute;
+  inset: -0.75rem auto 0 0;
+  width: var(--post);
+  background:
+    radial-gradient(circle at 50% 50%, var(--wall) 3.5px, transparent 4px) 50% 0 / 100% 24px,
+    var(--upright);
+}
+main::after {
+  inset: -0.75rem 0 0 auto;
+}
+section {
+  margin-bottom: 1.5rem;
+}
+h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0 calc(-1 * var(--post) + 6px);
+  padding: 0.55rem calc(var(--post) + 1rem);
+  background: var(--beam);
+  font-size: 1.625rem;
+  box-shadow: inset 0 -5px 0 #c9500d;
+}
+h2::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--post) - 12px);
+  background: radial-gradient(circle, #7d3208 3px, transparent 3.5px) 50% 50% / 100% 50%;
+}
+.bay {
+  padding: 1.5rem 1.5rem 1rem;
+}
+h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem 2rem;
+  margin-bottom: 1.25rem;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+.controls small,
+.aside,
+td small {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+output {
+  margin-left: 0.25rem;
+}
+input:not([type]),
+input[list],
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--label);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+input[type='range'] {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--order);
+}
+input[type='checkbox'] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--upright);
+}
+:focus-visible {
+  outline: 3px solid var(--upright);
+  outline-offset: 2px;
+}
+
+/* A shelf-edge label: product on the left, price on the right. */
+.ticket {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--label);
+  border-bottom: 1px solid var(--line);
+}
+.ticket strong {
+  display: block;
+  font-size: 1.625rem;
+}
+.ticket span {
+  color: var(--soft);
+}
+.ticket b {
+  font-size: 2.5rem;
+}
+.chart {
+  margin: 0;
+  padding: 0.75rem 1.25rem 1rem;
+  background: var(--label);
+}
+.chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+.chart svg {
+  display: block;
+  margin-left: -4px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.chart text {
+  fill: var(--soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.grid {
+  stroke: var(--line);
+}
+.band {
+  fill: var(--upright);
+  opacity: 0.16;
+}
+.mid,
+.sold,
+.order {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.mid {
+  stroke: var(--upright);
+}
+.sold {
+  stroke: var(--ink);
+}
+.order {
+  stroke: var(--order);
+  stroke-width: 3;
+}
+.cross {
+  stroke: var(--soft);
+}
+.dot {
+  fill: var(--ink);
+  stroke: var(--label);
+  stroke-width: 2;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.key li::before {
+  content: '';
+  display: inline-block;
+  width: 1.125rem;
+  margin-right: 0.375rem;
+  vertical-align: 0.25em;
+  border-top: 3px solid var(--swatch);
+}
+.key li:not([class])::before {
+  display: none;
+}
+.k-sold {
+  --swatch: var(--ink);
+}
+.k-mid {
+  --swatch: var(--upright);
+}
+.k-order {
+  --swatch: var(--order);
+}
+.key .k-band::before {
+  height: 0.75rem;
+  border: 0;
+  background: var(--upright);
+  opacity: 0.2;
+  vertical-align: -0.05em;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  margin-left: auto;
+}
+.weeks {
+  display: block;
+  margin-top: 0.25rem;
+}
+.weeks input {
+  accent-color: var(--ink);
+}
+details {
+  margin-top: 0.5rem;
+}
+summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--upright);
+  text-decoration: underline;
+}
+
+/* Cartons standing on a beam. */
+.shelf {
+  padding-top: 1.25rem;
+}
+.shelf p {
+  margin-bottom: 0.75rem;
+}
+.cartons {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 34px;
+  padding: 0 0.5rem;
+  border-bottom: 14px solid var(--beam);
+}
+.cartons i,
+.k-gone::before,
+.k-left::before,
+.k-short::before {
+  width: 38px;
+  height: 30px;
+  border: 0;
+  background: linear-gradient(90deg, transparent 44%, #a87c46 44% 56%, transparent 56%) var(--carton);
+}
+.cartons .left,
+.key .k-left::before {
+  background: var(--label);
+  box-shadow: inset 0 0 0 2px var(--carton);
+}
+.cartons .short,
+.key .k-short::before {
+  background: none;
+  border: 2px dashed var(--soft);
+}
+.key .k-gone::before,
+.key .k-left::before,
+.key .k-short::before {
+  height: 0.875rem;
+  vertical-align: -0.1em;
+}
+.key .k-gone::before {
+  border: 0;
+}
+.shelf .key {
+  margin: 0.5rem 0 1rem;
+}
+
+.scope {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 30rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.scroll {
+  overflow-x: auto;
+  background: var(--label);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+tbody th {
+  font-weight: 400;
+}
+.ours th,
+.ours td {
+  font-weight: 700;
+}
+.range {
+  white-space: nowrap;
+}
+td small {
+  display: block;
+  white-space: nowrap;
+}
+.why {
+  min-width: 16rem;
+}
+.worth td:nth-child(2) {
+  width: 34%;
+  min-width: 10rem;
+}
+.bar {
+  display: block;
+  height: 12px;
+  margin: 5px 0 1px;
+  border-radius: 0 4px 4px 0;
+  background: #93a1ae;
+}
+.ours .bar {
+  background: var(--upright);
+}
+.aside {
+  margin-top: 0.75rem;
+}
+.finding {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.plain {
+  max-width: 48rem;
+  margin: 0;
+  padding-left: 1.125rem;
+}
+.plain li {
+  margin-bottom: 0.625rem;
+}
+footer {
+  padding: 1.5rem calc(var(--post) + 1.5rem) 3rem;
+  color: var(--soft);
+}
+a {
+  color: #184f91;
+}
+.notice {
+  padding: 3rem 1.5rem;
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --post: 12px;
+  }
+  header,
+  footer {
+    padding-inline: calc(var(--post) + 0.75rem);
+  }
+  h2 {
+    margin-inline: calc(-1 * var(--post) + 3px);
+    font-size: 1.375rem;
+  }
+  h2::before {
+    display: none;
+  }
+  .bay {
+    padding: 1.125rem 0.75rem 0.5rem;
+  }
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .ticket,
+  .chart {
+    padding-inline: 0.75rem;
+  }
+  .ticket b {
+    font-size: 2rem;
+  }
+  .check {
+    margin-left: 0;
+  }
+  th,
+  td {
+    padding-inline: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    transition: width 0.2s;
+  }
+}

@@ -15,7 +15,7 @@ def write(path: Path, content: dict, indent: int | None = 2) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     separators = None if indent else (",", ":")
     text = json.dumps(content, indent=indent, separators=separators, ensure_ascii=False, allow_nan=False)
-    path.write_text(text + "\n", encoding="utf-8")
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
 
 
 def prepare(args: argparse.Namespace) -> None:

@@ -195,5 +195,5 @@ def save_tables(raw: pd.DataFrame, folder: Path, ledger_file: Path) -> list[Rule
         "rules": [asdict(rule) for rule in ledger],
     }
     ledger_file.parent.mkdir(parents=True, exist_ok=True)
-    ledger_file.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    ledger_file.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
     return ledger

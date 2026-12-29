@@ -26,7 +26,12 @@ jobs:
       - run: |
           pip install -e .[dev]
           set -o pipefail
-          (pytest -m trees && demand prepare && time demand tune) 2>&1 | tee run.log
+          (pytest -m trees && demand prepare && demand tune && demand backtest && demand train) 2>&1 | tee run.log
+      - name: Ask the service for one real forecast
+        run: |
+          demand serve >> run.log 2>&1 &
+          curl -sf --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/forecast \
+            -H 'Content-Type: application/json' -d '{"code":"22423","margin":0.5,"leftover":0.2}' | tee -a run.log
       - run: |
           git config user.name "Mohammed Aflah"
           git config user.email "mohdaflah77@gmail.com"
