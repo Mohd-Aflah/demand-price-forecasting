@@ -52,7 +52,7 @@ Settings were picked by the lowest pinball loss on 18 weeks, 31 January to 5 Jun
 | 200 | 31 | 100 | 17.59% (17.00% to 18.24%) | 58.1% |
 | 200 | 15 | 400 | 17.48% (16.89% to 18.13%) | 57.9% |
 
-The choices are nearly equal, so the settings hardly matter. The 6-week average was picked the same way, from 4, 6, 8, 13 and 26 weeks.
+The choices are nearly equal, so the settings hardly matter. The 6-week average was picked the same way, from these errors on the same weeks: 4 weeks 64.5%, 6 weeks 62.8%, 8 weeks 63.4%, 13 weeks 69.0%, 26 weeks 81.0%.
 
 On the held-out weeks, sales were at or below each level this often. Perfect ranges would match the first row, except that weeks with no sales push the low levels up:
 
@@ -86,7 +86,7 @@ Assumptions: every week stands alone and leftovers are not sold later, orders ar
 
 ## Price
 
-Average price and units sold move together strongly: a 1% higher price goes with 1.8% fewer units (1.8 to 1.9, 1,648 products). That is mostly not a price effect. Large orders got a lower price, so weeks with large orders look cheap even when the price list did not change.
+Average price and units sold move together strongly: a 1% higher price goes with 1.8% fewer units (1.8 to 1.9, 1,648 products). That cannot be read as a price effect. Large orders got a lower price, so weeks with large orders look cheap even when the price list did not change.
 
 The careful version keeps only products whose usual price for account customers stepped once and then held. Sales are compared with the rest of the shop.
 
@@ -102,7 +102,7 @@ The careful version keeps only products whose usual price for account customers 
 | Clearance cut, over half | 12 each side | 75 | -67% | +525% (+424% to +652%) | +54% (+19% to +101%) |
 | Clearance cut, over half | 16 each side | 55 | -67% | +485% (+391% to +606%) | +34% (+3% to +75%) |
 
-For ordinary rises, every range includes zero, so no advice is given. Clearance cuts came with far higher sales, but the shop chose what to clear and when, and may have promoted it too. This is correlation, not proof of cause.
+For ordinary rises, every range includes zero, so no advice is given. Clearance cuts came with far higher sales, but the shop chose what to clear and when, and may have promoted it too. This is correlation, not proof of cause. What counts as a clean step was also settled while looking at this same data, so the table describes this shop and does not test a theory.
 
 ## Service
 
