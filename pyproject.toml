@@ -1,0 +1,37 @@
+[project]
+name = "demand-price-forecasting"
+version = "1.0.0"
+description = "Weekly demand forecasts for a shop, turned into how much to stock"
+authors = [{ name = "Mohammed Aflah", email = "support@aflah.xyz" }]
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2",
+  "pandas>=2.2",
+  "scikit-learn>=1.5",
+  "scipy>=1.13",
+  "openpyxl>=3.1",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[project.scripts]
+demand = "demand.cli:main"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["demand"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["trees: trains the real scikit-learn model"]
+addopts = "--strict-markers"

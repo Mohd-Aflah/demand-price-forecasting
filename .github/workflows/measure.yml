@@ -1,0 +1,46 @@
+# Downloads the data, checks its hash, picks settings, scores the held-out weeks and saves the small results.
+name: Measure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['demand/**', '.github/workflows/measure.yml']
+permissions:
+  contents: write
+concurrency: measure
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: data/online_retail_ii.zip
+          key: online-retail-ii-572e3627
+      - run: |
+          pip install -e .[dev]
+          set -o pipefail
+          (pytest -m trees && demand prepare && time demand tune) 2>&1 | tee run.log
+      - run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git add results
+          git diff --cached --quiet || git commit -m "Save the latest measurements"
+          git pull --rebase origin main
+          git push
+      - if: failure()
+        run: |
+          tail -100 run.log > log.txt
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git checkout --orphan ci-log
+          git rm -rfq --cached .
+          git add -f log.txt
+          git commit -m "Log of a failed run"
+          git push origin ci-log
