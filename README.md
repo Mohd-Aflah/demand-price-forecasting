@@ -4,7 +4,7 @@ How much should a shop order for next week? This forecasts weekly demand for eac
 
 ![Demand and Price Forecasting screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/demand-price-forecasting/
+**Live demo:** https://forecast.aflah.xyz/
 
 ## Features
 
@@ -17,7 +17,7 @@ How much should a shop order for next week? This forecasts weekly demand for eac
 
 ## Run it
 
-The [live demo](https://mohd-aflah.github.io/demand-price-forecasting/) shows the saved results.
+The [live demo](https://forecast.aflah.xyz/) shows the saved results.
 
 To run it yourself, you need Python 3.12 or newer. The first command downloads 46 MB:
 
