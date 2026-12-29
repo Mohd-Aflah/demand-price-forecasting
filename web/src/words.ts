@@ -44,6 +44,13 @@ export function leadWords([middle, low, high]: Ranged): string {
   return 'No clear difference';
 }
 
+/** The same, as a full sentence about the best simple rule. */
+export function rivalSentence(lead: Ranged): string {
+  const range = `likely ${spread(lead, pounds)}`;
+  if (lead[1] <= 0 && lead[2] >= 0) return `No clear difference between the model and the best simple rule (${range}).`;
+  return `The model would have earned ${leadWords(lead)} than the best simple rule (${range}).`;
+}
+
 const RESULT: Record<Verdict, string> = {
   better: 'Better',
   worse: 'Worse',

@@ -1,10 +1,14 @@
 import { expect, test } from 'vitest';
-import { leadWords, pounds, sentence, spread } from './words';
+import { leadWords, pounds, rivalSentence, sentence, spread } from './words';
 
 test('a lead is only claimed when its whole range is on one side of zero', () => {
   expect(leadWords([500, 20, 980])).toBe('£500 more');
   expect(leadWords([-500, -980, -20])).toBe('£500 less');
   expect(leadWords([500, -20, 1020])).toBe('No clear difference');
+  expect(rivalSentence([500, 20, 980])).toBe(
+    'The model would have earned £500 more than the best simple rule (likely £20 to £980).',
+  );
+  expect(rivalSentence([500, -20, 1020])).toMatch(/^No clear difference/);
 });
 
 test('money and names are readable', () => {

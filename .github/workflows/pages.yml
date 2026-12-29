@@ -7,14 +7,15 @@ on:
   workflow_run:
     workflows: [Measure]
     types: [completed]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 concurrency: pages
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.site.outputs.page_url }}

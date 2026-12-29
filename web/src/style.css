@@ -11,7 +11,9 @@
   --carton: #c99a62;
   --post: 26px;
 }
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 body {

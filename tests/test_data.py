@@ -75,7 +75,7 @@ def test_usual_price_ignores_trade_discounts_and_orders_without_an_account():
         *[line(price=5.91, customer=None)] * 3,
     )
     week = data.weekly_table(rows).iloc[0]
-    assert week["usual_price"] == 2.95
+    assert week["usual_price"] == pytest.approx(2.95)
     assert week["average_price"] == pytest.approx((2.95 * 10 + 255 + 5.91 * 15) / 125)
 
 

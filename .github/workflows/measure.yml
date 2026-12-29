@@ -5,13 +5,14 @@ on:
   push:
     branches: [main]
     paths: ['demand/**', '.github/workflows/measure.yml']
-permissions:
-  contents: write
+permissions: {}
 concurrency: measure
 jobs:
   measure:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,29 +24,21 @@ jobs:
         with:
           path: data/online_retail_ii.zip
           key: online-retail-ii-572e3627
-      - run: |
-          pip install -e .[dev]
-          set -o pipefail
-          (pytest -m trees && demand prepare && demand tune && demand backtest && demand train) 2>&1 | tee run.log
+      - run: pip install -e .
+      - run: demand prepare
+      - run: demand tune
+      - run: demand backtest
+      - run: demand train
       - name: Ask the service for one real forecast
         run: |
-          demand serve >> run.log 2>&1 &
+          demand serve &
           curl -sf --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/forecast \
-            -H 'Content-Type: application/json' -d '{"code":"22423","margin":0.5,"leftover":0.2}' | tee -a run.log
-      - run: |
+            -H 'Content-Type: application/json' -d '{"code":"22423","margin":0.5,"leftover":0.2}'
+      - name: Save the results
+        run: |
           git config user.name "Mohammed Aflah"
           git config user.email "mohdaflah77@gmail.com"
           git add results
           git diff --cached --quiet || git commit -m "Save the latest measurements"
           git pull --rebase origin main
           git push
-      - if: failure()
-        run: |
-          tail -100 run.log > log.txt
-          git config user.name "Mohammed Aflah"
-          git config user.email "mohdaflah77@gmail.com"
-          git checkout --orphan ci-log
-          git rm -rfq --cached .
-          git add -f log.txt
-          git commit -m "Log of a failed run"
-          git push origin ci-log

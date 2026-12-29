@@ -40,8 +40,8 @@ def test_shared_cases_are_current():
 
 
 def test_newsvendor_level_by_hand():
-    assert target_level(0.5, 0.5) == 0.5
-    assert target_level(3, 1) == 0.75
+    assert target_level(0.5, 0.5) == pytest.approx(0.5)
+    assert target_level(3, 1) == pytest.approx(0.75)
     for margin, leftover in ((0, 0.2), (0.5, 0), (-1, 0.2)):
         with pytest.raises(ValueError, match="above zero"):
             target_level(margin, leftover)

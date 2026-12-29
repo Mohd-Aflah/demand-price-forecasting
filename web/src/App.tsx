@@ -30,15 +30,14 @@ export function App() {
   return <Rack report={report} />;
 }
 
-/** One sentence that never claims more than the measured verdicts. */
+/** Never claims more than the measured verdicts. */
 function headline({ backtest }: Report): string {
-  const { wape, pinball } = backtest.one_week.versus.moving_average;
-  const rival = 'a simple six-week average';
-  if (wape.verdict === 'better' && pinball.verdict === 'better')
-    return `The model beat ${rival} on both error measures.`;
-  if (wape.verdict === 'better' || pinball.verdict === 'better')
-    return `The model beat ${rival} on one error measure, but not on the other.`;
-  return `The model did not beat ${rival}.`;
+  const { scores, versus } = backtest.one_week;
+  const { wape, pinball } = versus.moving_average;
+  const wins = [wape, pinball].filter((measure) => measure.verdict === 'better').length;
+  const result = ['did not beat', 'beat, on one of two measures,', 'beat'][wins];
+  const [mine, simple] = [scores.model, scores.moving_average].map((score) => percent(score.wape[0], 1));
+  return `The model ${result} a simple six-week average: its misses add up to ${mine} of units sold, against ${simple}.`;
 }
 
 function Rack({ report }: { report: Report }) {
@@ -100,8 +99,8 @@ function Rack({ report }: { report: Report }) {
               earned={profit(ordered[at], sold, product.price[at], margin, leftover)}
             />
             <p className="rule">
-              At a {percent(margin)} margin and a {percent(leftover)} leftover cost, the shop should have enough in{' '}
-              {percent(level)} of weeks. The order is read off the forecast range at that point.
+              With a margin of {percent(margin)} and a leftover cost of {percent(leftover)}, the shop should have enough
+              in {percent(level)} of weeks. The order is read off the forecast range at that point.
             </p>
           </div>
         </section>

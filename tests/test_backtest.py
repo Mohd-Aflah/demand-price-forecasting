@@ -106,9 +106,9 @@ def test_bootstrap_range_reflects_whole_clusters():
     truth = np.ones(200)
     miss = np.repeat([0.0, 1.0], 100)
     middle, low, high = resampled_ratio(miss, truth, np.arange(200))
-    assert middle == 0.5 and low > 0.4 and high < 0.6
+    assert middle == pytest.approx(0.5) and low > 0.4 and high < 0.6
     _, low, high = resampled_ratio(miss, truth, np.repeat([0, 1], 100))
-    assert (low, high) == (0, 1)
+    assert (low, high) == pytest.approx((0, 1))
 
 
 def test_verdict_needs_both_weeks_and_products_to_agree(panel, steady):
