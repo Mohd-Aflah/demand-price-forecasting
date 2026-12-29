@@ -4,9 +4,7 @@ on:
   push:
     branches: [main]
     paths: ['web/**', 'results/**', '.github/workflows/pages.yml']
-  workflow_run:
-    workflows: [Measure]
-    types: [completed]
+  workflow_call:
 permissions: {}
 concurrency: pages
 jobs:
@@ -29,7 +27,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: pip install -e . && demand export web/public/report.json
+      - run: |
+          pip install --only-binary :all: -r requirements.txt
+          python -m demand.cli export web/public/report.json
       - run: npm ci --ignore-scripts && npm run build
         working-directory: web
       - uses: actions/upload-pages-artifact@v3
