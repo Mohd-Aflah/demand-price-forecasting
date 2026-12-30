@@ -13,6 +13,8 @@
 | `demand/stock.py` | The newsvendor rule and profit. `web/src/stock.ts` is the page's copy |
 | `demand/price.py` | The price study |
 | `demand/api.py`, `demand/cli.py` | The web service and the command line |
+| `web/` | The React page |
+| `site/` | Menu, address and chapters of the web page, and `build.mjs`, which writes the documentation pages |
 | `results/` | Measured results, written by the Measure workflow |
 
 ## Data and cleaning

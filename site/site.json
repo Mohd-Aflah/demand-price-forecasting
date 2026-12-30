@@ -1,0 +1,39 @@
+{
+  "name": "Demand and Price Forecasting",
+  "description": "Weekly demand forecasts for a real wholesaler, turned into orders, with the measured error and what a better forecast is worth.",
+  "url": "https://forecast.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/demand-price-forecasting",
+  "hue": 90,
+  "note": "Saved results on past sales of one wholesaler. Profit is simulated.",
+  "packages": "web",
+  "out": "web/public",
+  "index": "web/index.html",
+  "nav": [
+    {
+      "name": "Planning",
+      "items": [
+        { "label": "Forecast", "icon": "line", "view": "forecast" },
+        { "label": "Order plan", "icon": "box", "view": "plan" },
+        { "label": "Price", "icon": "coins", "view": "price" }
+      ]
+    },
+    {
+      "name": "Proof",
+      "items": [
+        { "label": "Accuracy", "icon": "target", "view": "accuracy" },
+        { "label": "Value", "icon": "scales", "view": "value" },
+        { "label": "Method", "icon": "flask", "view": "method" }
+      ]
+    }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What is forecast, how a forecast becomes an order and how both are tested.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Prepare the data, train the model and ask the service for a forecast.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Service"]] },
+    { "slug": "data", "title": "Data and cleaning", "lead": "Where the sales records come from and every row that was removed.", "parts": [["docs/DOCUMENTATION.md", "Data and cleaning"]] },
+    { "slug": "model", "title": "Model", "lead": "The model, its settings, and how the test keeps the future out of the past.", "parts": [["docs/DOCUMENTATION.md", "The model"], ["docs/DOCUMENTATION.md", "No looking ahead"], ["docs/DOCUMENTATION.md", "Simple rules get a fair chance"]] },
+    { "slug": "orders", "title": "Orders and price", "lead": "How a range becomes an order, and why there is no price advice.", "parts": [["docs/DOCUMENTATION.md", "From forecast to order"], ["docs/DOCUMENTATION.md", "Price"]] },
+    { "slug": "results", "title": "Results", "lead": "The measured error, profit and results by product group.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "Results on GitHub"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits and licence", "lead": "What the results do not show, whose work is used and under which licence.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"], ["docs/DOCUMENTATION.md", "Support"]] }
+  ]
+}

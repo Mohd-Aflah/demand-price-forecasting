@@ -9,3 +9,4 @@ web/public/report.json
 .env
 data/
 model/
+!web/public/documentation/**

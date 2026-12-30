@@ -26,7 +26,7 @@ function useWidth() {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(900);
   useEffect(() => {
-    const watch = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    const watch = new ResizeObserver(([entry]) => entry.contentRect.width && setWidth(entry.contentRect.width));
     watch.observe(box.current!);
     return () => watch.disconnect();
   }, []);
@@ -50,7 +50,6 @@ export function Chart({ data, product, ordered, at, pick }: Props) {
   const runs = joined(product.week);
   const half = (x(1) - x(0)) / 2;
   const chosen = product.week[at];
-  const [low, high, middle] = [1, 5, 3].map((i) => product.range[at][i]);
   const months = data.weeks
     .map((iso, week) => ({ iso, week }))
     .filter(({ iso, week }) => week >= first && Number(iso.slice(8)) <= 7)
@@ -73,7 +72,7 @@ export function Chart({ data, product, ordered, at, pick }: Props) {
           <li className="k-mid">Forecast, middle</li>
           <li className="k-order">Order</li>
         </ul>
-        <label className="check">
+        <label className="tick">
           <input type="checkbox" checked={all} onChange={(event) => setAll(event.target.checked)} />
           Show both years
         </label>
@@ -125,10 +124,8 @@ export function Chart({ data, product, ordered, at, pick }: Props) {
         <line className="cross" x1={x(chosen)} x2={x(chosen)} y1={PAD.top} y2={HEIGHT - PAD.bottom} />
         <circle className="dot" cx={x(chosen)} cy={y(product.units[chosen])} r={5} />
       </svg>
-      <label className="weeks">
-        <span>
-          Week of {day(data.weeks[chosen])}. Forecast {count(middle)}, likely {count(low)} to {count(high)}.
-        </span>
+      <label>
+        Week shown: {day(data.weeks[chosen])}
         <input
           type="range"
           min={0}
@@ -158,7 +155,7 @@ function WeekTable({ data, product, ordered }: Pick<Props, 'data' | 'product' | 
     <details>
       <summary>Show these weeks as a table</summary>
       <div className="scroll">
-        <table>
+        <table className="weeks">
           <thead>
             <tr>
               <th>Week of</th>

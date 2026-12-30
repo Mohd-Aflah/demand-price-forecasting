@@ -2,14 +2,19 @@
 
 How much should a shop order for next week? This forecasts weekly demand for each product as a range, turns the range into an order, and measures what a better forecast is worth on two years of real sales.
 
-![Demand and Price Forecasting screenshot](docs/screenshot.png)
+![One product: the forecast range, the order and what really sold](docs/pictures/forecast.png)
 
-**Live demo:** https://forecast.aflah.xyz/
+**Live:** https://forecast.aflah.xyz/ · **Documentation:** https://forecast.aflah.xyz/documentation/
+
+| The order for every product in a week | Error against three simple rules | Profit of each way of ordering, dark theme | Documentation in the site |
+|---|---|---|---|
+| ![The order for every product in a week](docs/pictures/order-plan.png) | ![Error against three simple rules](docs/pictures/accuracy.png) | ![Profit of each way of ordering, dark theme](docs/pictures/value-dark.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
 - Forecasts next week's sales for each product as a range, not one number
 - Turns the range into an order, from your margin and the cost of leftovers
+- Lists the order for every product in a chosen week, next to what really sold, with a CSV download
 - Shows what each way of ordering would have earned on weeks the model never saw
 - Compares the model with simple rules that also get a safety margin
 - Tests that changing future sales never changes an earlier forecast
@@ -99,12 +104,12 @@ The page repeats the stock sums in TypeScript. A test checks that both versions 
 
 ## How it works
 
+![Architecture of Demand and Price Forecasting](docs/architecture.svg)
+
 1. The sales records are downloaded, checked against a known hash and cleaned. Every rule reports what it removed.
 2. For each held-out week, the model and three simple rules forecast every regular product from earlier weeks only.
 3. The newsvendor rule turns each range into an order: the higher the margin and the cheaper the leftovers, the more to stock.
 4. Orders are compared with what really sold, and the profit difference is reported with its uncertainty.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -117,11 +122,26 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - Product groups are guessed from words in the names
 - The service has not been tested under load and has no login
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://forecast.aflah.xyz/documentation/overview/) | What is forecast, how a forecast becomes an order and how both are tested. |
+| [Run it](https://forecast.aflah.xyz/documentation/run/) | Prepare the data, train the model and ask the service for a forecast. |
+| [Data and cleaning](https://forecast.aflah.xyz/documentation/data/) | Where the sales records come from and every row that was removed. |
+| [Model](https://forecast.aflah.xyz/documentation/model/) | The model, its settings, and how the test keeps the future out of the past. |
+| [Orders and price](https://forecast.aflah.xyz/documentation/orders/) | How a range becomes an order, and why there is no price advice. |
+| [Results](https://forecast.aflah.xyz/documentation/results/) | The measured error, profit and results by product group. |
+| [Code and tests](https://forecast.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
+| [Limits and licence](https://forecast.aflah.xyz/documentation/limits/) | What the results do not show, whose work is used and under which licence. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - [Online Retail II](https://doi.org/10.24432/C5CG6D) by Daqing Chen, UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed as described in the documentation
 - [scikit-learn](https://scikit-learn.org), [pandas](https://pandas.pydata.org), [FastAPI](https://fastapi.tiangolo.com) and [React](https://react.dev)
-- Typeface: Sofia Sans, SIL Open Font Licence
 
 ## Support
 
