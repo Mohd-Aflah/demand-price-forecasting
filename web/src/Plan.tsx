@@ -23,7 +23,7 @@ export function Plan({ data, week, setWeek, open, ...costs }: Props) {
   const [sort, setSort] = useState<keyof typeof SORTS>('order');
   const [shown, setShown] = useState(PAGE);
   const weeks = useMemo(() => [...new Set(data.products.flatMap((p) => p.week))].sort((a, b) => b - a), [data]);
-  const groups = useMemo(() => [...new Set(data.products.map((p) => p.group))].sort(), [data]);
+  const groups = useMemo(() => [...new Set(data.products.map((p) => p.group))].sort((a, b) => a.localeCompare(b)), [data]);
   const all = useMemo(() => planWeek(data, week, margin, leftover), [data, week, margin, leftover]);
   const lines = useMemo(() => {
     const wanted = text.trim().toUpperCase();
