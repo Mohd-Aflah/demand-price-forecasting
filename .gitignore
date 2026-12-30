@@ -10,3 +10,4 @@ web/public/report.json
 data/
 model/
 !web/public/documentation/**
+*.tsbuildinfo
