@@ -1,0 +1,28 @@
+/* The look of this site alone: its layout, typeface, colours and shapes. It is laid over the shared rules. Copyright (c) 2026 Mohammed Aflah. */
+@font-face { font-family: "DM Sans"; src: url("dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+:root { --page: oklch(0.975 0.012 110); --surface: oklch(1 0.004 110); --sunken: oklch(0.94 0.017 110); --ink: oklch(0.22 0.018 110); --soft: oklch(0.45 0.018 110); --line: oklch(0.875 0.018 110); --strong-line: oklch(0.58 0.012 110); --brand: oklch(0.38 0.08 135); --brand-ink: #fff; --brand-wash: oklch(0.92 0.032 135); --bar-soft: oklch(0.77 0.036 135); --nav: oklch(0.32 0.072 135); --nav-ink: oklch(0.97 0.005 135); --nav-soft: oklch(0.84 0.015 135); --nav-line: oklch(0.46 0.072 135); --nav-mark: oklch(0.86 0.12 125); --nav-wash: oklch(0.45 0.072 135); --nav-hover: oklch(0.4 0.072 135); --nav-on: #fff; --nav-mark-ink: oklch(0.2 0.03 125);
+  --sans: "DM Sans", system-ui, sans-serif; --head: "DM Sans", system-ui, sans-serif; --r: 10px; --edge: clamp(1rem, 3vw, 2.75rem); --under: 0; }
+:root[data-theme="dark"] { --page: oklch(0.215 0.018 130); --surface: oklch(0.26 0.018 130); --sunken: oklch(0.315 0.025 130); --ink: oklch(0.955 0.02 130); --soft: oklch(0.79 0.02 130); --line: oklch(0.38 0.027 130); --strong-line: oklch(0.62 0.018 130); --brand: oklch(0.85 0.12 125); --brand-ink: oklch(0.18 0.04 125); --brand-wash: oklch(0.355 0.066 125); --bar-soft: oklch(0.53 0.054 125); --nav: oklch(0.3 0.056 135); --nav-ink: oklch(0.97 0.005 135); --nav-soft: oklch(0.84 0.015 135); --nav-line: oklch(0.44 0.056 135); --nav-mark: oklch(0.86 0.12 125); --nav-wash: oklch(0.43 0.056 135); --nav-hover: oklch(0.38 0.056 135); --nav-on: #fff; --nav-mark-ink: oklch(0.2 0.03 125); }
+body { font-size: 1rem; }
+h1, h2, h3, .brand { font-family: var(--head); }
+h1 { font-size: 1.6800000000000002rem; font-weight: 720; letter-spacing: -0.03em; line-height: 1.12; } h2 { font-weight: 700; }
+main { max-width: 92rem; }
+.panel { border-radius: 10px; } main button:not(.plain), .btn { border-radius: var(--r); }
+main input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), main select, main textarea, .note, .prose pre { border-radius: 10px; }
+
+.topbar { background: var(--nav); border-color: var(--nav-line); } .topbar .brand, .side .brand { color: var(--nav-ink); } .topbar .btn { background: none; color: var(--nav-ink); border-color: var(--nav-line); }
+.side { background: var(--nav); } .side nav a { color: var(--nav-ink); border-radius: 10px; } .side nav a:hover { background: var(--nav-hover); } .side nav p, .side footer { color: var(--nav-soft); } .side nav a:is(.active, [aria-current]) { background: var(--nav-wash); } .side nav a:is(.active, [aria-current]) svg { color: var(--nav-mark); }
+.side nav a { border-radius: var(--r) var(--r) 0 0; } .side nav a:is(.active, [aria-current]) { background: var(--page); color: var(--ink); } .side nav a:is(.active, [aria-current]) svg { color: var(--brand); }
+
+
+@media (min-width: 821px) {
+  h1 { font-size: 2.1rem; }
+  .frame { grid-template: "brand tool" auto "nav nav" auto "main main" 1fr "note foot" auto / minmax(0, 1fr) auto; } .side { display: contents; } .side footer { display: contents; } .topbar { display: none; }
+  .side > .brand { grid-area: brand; } .side nav { grid-area: nav; } .side footer button { grid-area: tool; align-self: center; justify-self: end; } main { grid-area: main; }
+  .side footer span { grid-area: note; font-size: 0.875rem; color: var(--soft); padding: 1.25rem var(--edge); border-top: 1px solid var(--line); } .side footer span:last-child { grid-area: foot; text-align: right; } .side footer span:last-child br { display: none; } .side footer span:last-child a { margin-left: 0.5rem; } .side footer span a { color: inherit; }
+  .side footer button { background: none; color: var(--nav-ink); border: 1px solid var(--nav-line); } .side footer button:hover { background: var(--nav-hover); } .side nav { display: flex; flex-wrap: wrap; gap: 0.15rem; } .side nav div { display: flex; flex-wrap: wrap; gap: 0.15rem; } .side nav p { display: none; } .side nav a { white-space: nowrap; }
+  .frame::before { content: ""; grid-area: 1 / 1 / 3 / -1; background: var(--nav); border-bottom: 1px solid var(--nav-line); }
+  .side > .brand { padding: 1.5rem var(--edge) 0.9rem; font-size: 1.5rem; z-index: 1; } .side > .brand img { width: 2.4rem; height: 2.4rem; } .side nav { padding: 0 calc(var(--edge) - 0.6rem) var(--under, 0.7rem); z-index: 1; } .side footer button { margin-right: var(--edge); margin-top: 0.6rem; z-index: 1; } main { justify-self: center; width: 100%; }
+}
+@media (max-width: 820px) { .side { order: 0; } .side footer button { background: none; color: var(--nav-ink); border: 1px solid var(--nav-line); } .side footer a { color: inherit; } .side nav a { border-radius: var(--r); } }
+@media print { .side nav, .side > .brand, .side footer { display: none !important; } .frame::before { display: none; } }

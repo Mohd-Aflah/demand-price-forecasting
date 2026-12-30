@@ -140,7 +140,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `web/public/kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - [Online Retail II](https://doi.org/10.24432/C5CG6D) by Daqing Chen, UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed as described in the documentation
 - [scikit-learn](https://scikit-learn.org), [pandas](https://pandas.pydata.org), [FastAPI](https://fastapi.tiangolo.com) and [React](https://react.dev)
 

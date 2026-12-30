@@ -4,6 +4,7 @@
   "url": "https://forecast.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/demand-price-forecasting",
   "hue": 90,
+  "theme": "light",
   "note": "Saved results on past sales of one wholesaler. Profit is simulated.",
   "packages": "web",
   "out": "web/public",
