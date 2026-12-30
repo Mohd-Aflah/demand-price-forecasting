@@ -15,6 +15,7 @@
 | `demand/api.py`, `demand/cli.py` | The web service and the command line |
 | `web/` | The React page |
 | `site/` | Menu, address and chapters of the web page, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `results/` | Measured results, written by the Measure workflow |
 
 ## Data and cleaning

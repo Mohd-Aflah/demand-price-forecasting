@@ -34,6 +34,7 @@
     { "slug": "orders", "title": "Orders and price", "lead": "How a range becomes an order, and why there is no price advice.", "parts": [["docs/DOCUMENTATION.md", "From forecast to order"], ["docs/DOCUMENTATION.md", "Price"]] },
     { "slug": "results", "title": "Results", "lead": "The measured error, profit and results by product group.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "Results on GitHub"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "What a better weekly forecast is worth: demand ranges, orders and profit for 1,622 products.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits and licence", "lead": "What the results do not show, whose work is used and under which licence.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"], ["docs/DOCUMENTATION.md", "Support"]] }
   ]
 }

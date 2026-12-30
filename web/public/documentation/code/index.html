@@ -30,12 +30,12 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../data/">Data and cleaning</a><a href="../model/">Model</a><a href="../orders/">Orders and price</a><a href="../results/">Results</a><a href="../code/" aria-current="page">Code and tests</a><a href="../limits/">Limits and licence</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../data/">Data and cleaning</a><a href="../model/">Model</a><a href="../orders/">Orders and price</a><a href="../results/">Results</a><a href="../code/" aria-current="page">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Limits and licence</a></aside>
 <article class="prose">
 <h1>Code and tests</h1>
 <p class="lead">Where everything is and how to test it.</p>
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>demand/data.py</code></td><td>Downloads the data, checks its hash, cleans it and counts what each rule removed</td></tr><tr><td><code>demand/panel.py</code></td><td>The weekly grid, which products are forecast, and the model&#39;s inputs</td></tr><tr><td><code>demand/baselines.py</code></td><td>The three simple rules and their ranges</td></tr><tr><td><code>demand/model.py</code></td><td>The scikit-learn model, saving and loading</td></tr><tr><td><code>demand/backtest.py</code></td><td>Replays the past week by week and scores it</td></tr><tr><td><code>demand/scores.py</code></td><td>Pinball loss, range checks and the bootstrap</td></tr><tr><td><code>demand/stock.py</code></td><td>The newsvendor rule and profit. <code>web/src/stock.ts</code> is the page&#39;s copy</td></tr><tr><td><code>demand/price.py</code></td><td>The price study</td></tr><tr><td><code>demand/api.py</code>, <code>demand/cli.py</code></td><td>The web service and the command line</td></tr><tr><td><code>web/</code></td><td>The React page</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the web page, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>results/</code></td><td>Measured results, written by the Measure workflow</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>demand/data.py</code></td><td>Downloads the data, checks its hash, cleans it and counts what each rule removed</td></tr><tr><td><code>demand/panel.py</code></td><td>The weekly grid, which products are forecast, and the model&#39;s inputs</td></tr><tr><td><code>demand/baselines.py</code></td><td>The three simple rules and their ranges</td></tr><tr><td><code>demand/model.py</code></td><td>The scikit-learn model, saving and loading</td></tr><tr><td><code>demand/backtest.py</code></td><td>Replays the past week by week and scores it</td></tr><tr><td><code>demand/scores.py</code></td><td>Pinball loss, range checks and the bootstrap</td></tr><tr><td><code>demand/stock.py</code></td><td>The newsvendor rule and profit. <code>web/src/stock.ts</code> is the page&#39;s copy</td></tr><tr><td><code>demand/price.py</code></td><td>The price study</td></tr><tr><td><code>demand/api.py</code>, <code>demand/cli.py</code></td><td>The web service and the command line</td></tr><tr><td><code>web/</code></td><td>The React page</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the web page, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper: question, method, data, results, limits and references</td></tr><tr><td><code>results/</code></td><td>Measured results, written by the Measure workflow</td></tr></tbody></table></div>
 
 <h2 id="test-it">Test it</h2>
 <pre><code class="language-bash">pip install -e .[dev]
@@ -44,7 +44,7 @@ cd web &amp;&amp; npm install &amp;&amp; npm test
 </code></pre>
 <p>The page repeats the stock sums in TypeScript. A test checks that both versions give the same profit on all saved forecasts.</p>
 
-<p class="next"><a href="../results/">Back: Results</a><a href="../limits/">Next: Limits and licence</a></p>
+<p class="next"><a href="../results/">Back: Results</a><a href="../paper/">Next: Research paper</a></p>
 </article>
 </div>
 </main>

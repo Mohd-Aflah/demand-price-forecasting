@@ -4,7 +4,7 @@ How much should a shop order for next week? This forecasts weekly demand for eac
 
 ![One product: the forecast range, the order and what really sold](docs/pictures/forecast.png)
 
-**Live:** https://forecast.aflah.xyz/ · **Documentation:** https://forecast.aflah.xyz/documentation/
+**Live:** https://forecast.aflah.xyz/ · **Documentation:** https://forecast.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | The order for every product in a week | Error against three simple rules | Profit of each way of ordering, dark theme | Documentation in the site |
 |---|---|---|---|
@@ -134,6 +134,7 @@ The page repeats the stock sums in TypeScript. A test checks that both versions 
 | [Results](https://forecast.aflah.xyz/documentation/results/) | The measured error, profit and results by product group. |
 | [Code and tests](https://forecast.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
 | [Limits and licence](https://forecast.aflah.xyz/documentation/limits/) | What the results do not show, whose work is used and under which licence. |
+| [Research paper](https://forecast.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 
