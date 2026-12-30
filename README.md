@@ -117,7 +117,7 @@ The page repeats the stock sums in TypeScript. A test checks that both versions 
 - Bulk orders of more than 144 units are left out of the main results. They were 23% of all units
 - Profit is simulated. The margin and leftover cost are your guesses, and leftovers are not carried into the next week
 - One wholesaler, two years, and only one earlier Christmas to learn from. Another shop needs its own test
-- The model saw no clear gain for bags and Christmas products
+- For bags and Christmas products the gain depends on the measure. The single forecast (WAPE) is not clearly better than the 6-week average, but the whole range of forecasts (pinball loss) is
 - The price study shows patterns, not causes, and is too weak for price advice
 - Product groups are guessed from words in the names
 - The service has not been tested under load and has no login
