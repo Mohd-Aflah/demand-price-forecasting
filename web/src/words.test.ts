@@ -17,3 +17,10 @@ test('money and names are readable', () => {
   expect(spread([1, -5, 7], pounds)).toBe('−£5 to £7');
   expect(sentence('LUNCH BAG RED')).toBe('Lunch bag red');
 });
+
+test('half a pound lost is not written as a pound earned', () => {
+  expect(pounds(-0.5)).toBe('−£1');
+  expect(pounds(-0.49)).toBe('£0');
+  expect(pounds(-1.5)).toBe('−£2');
+  expect(pounds(0.5)).toBe('£1');
+});

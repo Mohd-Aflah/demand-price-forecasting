@@ -22,7 +22,8 @@ export const percent = (value: number, digits = 0) => `${(value * 100).toFixed(d
 /** Whole pounds with the minus sign in front of the pound sign. */
 export function pounds(value: number): string {
   const text = `£${whole.format(Math.abs(value))}`;
-  return Math.round(value) < 0 ? `−${text}` : text;
+  // The sign follows the number as it is written. Half a pound lost is written as 1, and −0.2 as 0.
+  return value < 0 && text !== '£0' ? `−${text}` : text;
 }
 
 export const day = (iso: string) =>
