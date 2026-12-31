@@ -126,7 +126,9 @@ def features(past: Panel, ahead: int) -> pd.DataFrame:
         # Weeks around the same time last year. All of them are at least 50 weeks old, so already seen.
         near_last_year = units[:, year_ago - 1 : year_ago + 2].mean(axis=1) / size
         shop = units.sum(axis=0)
-        then = shop[max(0, year_ago - ahead - 3) : year_ago - ahead + 1].mean()
+        # The four weeks up to a year before the last week seen. Far ahead, that week can lie before the data.
+        year_before = year_ago - ahead
+        then = shop[max(0, year_before - 3) : year_before + 1].mean() if year_before >= 0 else 0
         season = shop[year_ago] / then if then else np.nan
 
     price = price_now(past)
