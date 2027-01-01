@@ -20,6 +20,15 @@ test('totals over weeks match the Python version', () => {
   totalWithRange(shared.weekly).forEach((value, i) => expect(value).toBeCloseTo(shared.total[i], 6));
 });
 
+test('one week alone has no range, and two weeks give a wide one', () => {
+  expect(totalWithRange([5])).toEqual([5, -Infinity, Infinity]);
+  // The spread is t for one degree of freedom (12.706), times the standard deviation √2, times √2 for two weeks.
+  const [total, low, high] = totalWithRange([1, 3]);
+  expect(total).toBe(4);
+  expect(low).toBeCloseTo(4 - 25.41241, 4);
+  expect(high).toBeCloseTo(4 + 25.41241, 4);
+});
+
 test('a margin or leftover cost of zero is refused', () => {
   expect(() => targetLevel(0, 0.2)).toThrow(RangeError);
   expect(() => targetLevel(0.5, 0)).toThrow(RangeError);

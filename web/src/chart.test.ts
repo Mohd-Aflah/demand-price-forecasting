@@ -12,6 +12,11 @@ test('axis steps are whole round numbers that cover the tallest value', () => {
   }
 });
 
+test('a step of two and a half is used only where it is a whole number', () => {
+  expect(ticks(9)).toEqual([0, 5, 10]);
+  expect(ticks(90)).toEqual([0, 25, 50, 75, 100]);
+});
+
 test('the forecast line breaks where weeks were skipped', () => {
   expect(joined([5, 6, 9, 10, 11])).toEqual([
     [0, 1],
